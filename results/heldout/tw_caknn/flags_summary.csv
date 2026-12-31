@@ -1,0 +1,6 @@
+method,TPR,TNR,Precision,Accuracy,F,Trojans found,false alarms
+CA kNN-50 hybrid (C n),23.77,99.79,58.66,97.04,28.79,61.2,42.8
+Testability only (C n),25.02,99.85,69.61,97.15,30.77,73.0,31.0
+Stacking LOF+CBLOF (C n),24.84,99.83,66.64,97.12,30.42,69.8,34.2
+TW-CA-kNN (C n),25.02,99.85,69.52,97.14,30.76,72.9,31.1
+TW-CA-kNN auto,39.92,99.98,93.67,97.4,44.54,98.4,4.0

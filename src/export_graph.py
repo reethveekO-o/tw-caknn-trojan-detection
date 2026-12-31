@@ -50,5 +50,7 @@ def export(root, out_dir='.'):
 
 
 if __name__ == '__main__':
-    a = sys.argv[1:]
+    a = [x for x in sys.argv[1:] if x != '--held-out']
+    if '--held-out' in sys.argv:
+        H.CIRCUITS[:] = H.HELD_OUT
     export(a[0] if a else '.', a[1] if len(a) > 1 else '.')

@@ -49,6 +49,31 @@ Developed as a capstone project at the Department of Electronics and Communicati
 
 </details>
 
+## Held-out circuits
+
+Three s38584 Trojans from Trust-Hub were held out from every design decision. All parameters stayed frozen. Mean of 20 runs per circuit, in percent:
+
+| Circuit | Nets | Trojan nets | TPR | Precision | F | Found / false alarms | AP |
+|---|---|---|---|---|---|---|---|
+| s38584-T100 | 6817 | 19 | 15.8 | 85.2 | 26.2 | 3 / 1 | 14.4 |
+| s38584-T200 | 6862 | 64 | 98.4 | 95.8 | 97.0 | 63 / 3 | 98.3 |
+| s38584-T300 | 7383 | 585 | 5.5 | 100.0 | 10.4 | 32 / 0 | 80.0 |
+
+Compared with every other detector in `src/benchmark_all.py` on the same three circuits:
+
+| Method | F (mean) | AP (mean) |
+|---|---|---|
+| **TW-CA-kNN (automatic flag count)** | **44.5** | 64.2 |
+| Best fixed-budget detector (CBLOF, testability only, several × h²) | 30.8 | — |
+| LOF + CBLOF stacking [1] | 30.4 | 61.5 |
+| CBLOF | 30.8 | **71.3** |
+
+- **s38584-T200:** the automatic count flags 63 of 64 Trojan nets. Every fixed-budget method is capped at F 69.4 because the budget allows only 34 flags.
+- **s38584-T100:** the trigger reuses unused outputs of existing scan flip-flops, so its nets resemble normal logic. No detector found more than four of the 19 Trojan nets.
+- **s38584-T300:** the Trojan has 585 nets, larger than k = 50, so its nets are not rare among their own neighbours. 584 of them sit at the SCOAP cap, and testability alone ranks it at AP 99.8.
+
+Full results: `results/heldout/`.
+
 ## Method
 
 ```mermaid
@@ -95,6 +120,7 @@ flowchart TD
 
 ```
 TW_CA_kNN50.ipynb             TW-CA-kNN only, ready for Colab (upload data/ and Run all)
+data_heldout/                 the same four CSVs for the held-out s38584-T100/T200/T300
 data/
   structural_features.csv     circuit, net, label, f0..f55
   testability_features.csv    circuit, net, label, CC0, CC1, CO, SC0, SC1, SO
@@ -113,6 +139,7 @@ results/
   tw_caknn/                   main results, per circuit, significance tests
   benchmark/                  all detectors, all metrics
   feature_selection/          label-free feature-selection study
+  heldout/                    TW-CA-kNN and all detectors on the held-out circuits
 ```
 
 ## Reproducing the results
@@ -129,6 +156,9 @@ pip install -r requirements.txt
 python src/tw_caknn.py data results/tw_caknn                     # main results, ~1.5 min on 2 cores
 python src/benchmark_all.py data results/benchmark               # all detectors, ~5 min
 python src/fs_select_compare.py data results/feature_selection   # feature-selection study, ~30 min
+
+python src/tw_caknn.py      data_heldout results/heldout/tw_caknn    # held-out circuits, ~1 min
+python src/benchmark_all.py data_heldout results/heldout/benchmark   # all detectors on them, ~3 min
 ```
 
 An optional third argument sets the number of parallel jobs (default: all cores). Seeds are fixed, so results are deterministic.
@@ -142,13 +172,16 @@ python src/ht_features.py  /path/to/netlists data 1000   # features, SCOAP (cap 
 python src/export_graph.py /path/to/netlists data        # wiring and driver cells
 ```
 
-This reproduces the CSVs in `data/` exactly. Labels come from the Trust-Hub documentation: Trojan instances listed in the RS232 readme and the TRIT log, and nets absent from the Trojan-free version for the s-series.
+Add `--held-out` to both commands (with the s38584-T100/T200/T300 netlists under the same root) to rebuild `data_heldout/`.
+
+This reproduces the CSVs in `data/` and `data_heldout/` exactly. Labels come from the Trust-Hub documentation: Trojan instances listed in the RS232 readme and the TRIT log, and nets absent from the Trojan-free version for the s-series.
 
 ## Notes and limitations
 
 - **Labels** are used only to score results, never by the detector.
 - **The 22 features** are the set selected in [1], where the selection used labels. With features chosen without labels (principal feature analysis, see `results/feature_selection/`), the fully label-free pipeline reaches 82.9 F.
-- **Parameter choice:** β and the seed/growth fractions were set on these 15 circuits. The flag count is the most sensitive part.
+- **Parameter choice:** β and the seed/growth fractions were set on these 15 circuits. The flag count is the most sensitive part. See the held-out results above.
+- **Trojans larger than k** (s38584-T300) are not rare among their neighbours; choosing k from the circuit is future work.
 - **s35932-T200** stays hard (F 25.3): most of its Trojan nets are neither rare nor hard to test.
 
 ## References

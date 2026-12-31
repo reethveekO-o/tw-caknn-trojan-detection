@@ -418,6 +418,9 @@ CIRCUITS = [
     ('s38417-T300', 'tjin'), ('s1423_T401', 'trit'), ('s1423_T402', 'trit'),
 ]
 
+# Held out from every design decision; used only for the unseen-circuit test.
+HELD_OUT = [('s38584-T100', 'tjin'), ('s38584-T200', 'tjin'), ('s38584-T300', 'tjin')]
+
 
 def find_file(root, *cands):
     for c in cands:
@@ -471,7 +474,10 @@ def extract_all(root, out_dir='.', scoap_cap=1000, verbose=True):
 
 
 if __name__ == '__main__':
-    root = sys.argv[1] if len(sys.argv) > 1 else '.'
-    out = sys.argv[2] if len(sys.argv) > 2 else '.'
-    cap = float(sys.argv[3]) if len(sys.argv) > 3 else 1000
+    args = [a for a in sys.argv[1:] if a != '--held-out']
+    if '--held-out' in sys.argv:
+        CIRCUITS[:] = HELD_OUT
+    root = args[0] if len(args) > 0 else '.'
+    out = args[1] if len(args) > 1 else '.'
+    cap = float(args[2]) if len(args) > 2 else 1000
     extract_all(root, out, cap)

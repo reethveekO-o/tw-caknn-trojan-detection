@@ -1,0 +1,34 @@
+method,group,TPR,TNR,Precision,Recall,Accuracy,F,AUC,AP,P@n,F small (9),F large (6)
+CA kNN-50,CA kNN family,16.44,99.69,38.59,16.44,96.84,18.96,64.3,31.09,28.13,,18.96
+CA kNN-50 + 1-hop,CA kNN family,23.77,99.79,58.66,23.77,97.04,28.79,82.07,51.58,49.04,,28.79
+CA kNN-50 + hybrid (Louvain / 1-hop),CA kNN family,23.77,99.79,58.66,23.77,97.04,28.79,82.07,51.58,49.04,,28.79
+"TW-CA-kNN, C n budget",CA kNN family,25.02,99.85,69.52,25.02,97.14,30.76,89.38,64.24,63.45,,30.76
+TW-CA-kNN auto,CA kNN family,39.92,99.98,93.67,39.92,97.4,44.54,89.38,64.24,63.45,,44.54
+Stacking LOF+CBLOF (Nie et al.),References,24.84,99.83,66.64,24.84,97.12,30.42,89.03,61.46,55.9,,30.42
+Testability only (h),References,25.02,99.85,69.61,25.02,97.15,30.77,90.99,66.18,68.63,,30.77
+Isolation Forest,Classical detectors,20.23,99.82,63.36,20.23,97.08,27.07,86.03,59.47,56.59,,27.07
+Isolation Forest x h^2,Classical detectors,25.02,99.85,69.61,25.02,97.15,30.77,91.23,67.0,69.11,,30.77
+LOF (k=20),Classical detectors,18.96,99.78,55.88,18.96,97.01,21.82,50.5,22.46,22.11,,21.82
+LOF (k=20) x h^2,Classical detectors,17.21,99.77,54.9,17.21,97.0,20.56,78.16,23.48,23.77,,20.56
+"kNN distance (k=50, mean)",Classical detectors,24.17,99.77,55.72,24.17,97.01,29.16,66.95,42.87,44.29,,29.16
+"kNN distance (k=50, mean) x h^2",Classical detectors,25.02,99.85,69.61,25.02,97.15,30.77,76.42,45.91,46.87,,30.77
+HBOS,Classical detectors,11.38,99.71,42.7,11.38,96.88,15.72,79.44,42.27,36.45,,15.72
+HBOS x h^2,Classical detectors,19.76,99.83,66.67,19.76,97.12,26.99,86.15,64.92,63.31,,26.99
+ECOD,Classical detectors,0.17,99.5,2.78,0.17,96.49,0.32,82.73,15.47,4.79,,0.32
+ECOD x h^2,Classical detectors,18.72,99.82,64.71,18.72,97.1,25.63,91.65,61.2,55.05,,25.63
+COPOD,Classical detectors,0.17,99.5,2.78,0.17,96.49,0.32,84.43,10.8,1.31,,0.32
+COPOD x h^2,Classical detectors,10.91,99.75,50.0,10.91,96.95,15.43,92.12,46.03,40.52,,15.43
+OCSVM,Classical detectors,19.13,99.74,48.69,19.13,96.94,22.68,85.65,51.35,56.04,,22.68
+OCSVM x h^2,Classical detectors,25.02,99.85,69.61,25.02,97.15,30.77,91.56,66.94,70.77,,30.77
+PCA (recon.),Classical detectors,24.57,99.81,62.2,24.57,97.07,29.91,82.85,67.8,65.86,,29.91
+PCA (recon.) x h^2,Classical detectors,25.02,99.85,69.61,25.02,97.15,30.77,89.31,66.97,70.66,,30.77
+CBLOF,Classical detectors,25.02,99.85,69.61,25.02,97.15,30.77,89.36,71.33,71.07,,30.77
+CBLOF x h^2,Classical detectors,25.02,99.85,69.61,25.02,97.15,30.77,92.06,67.0,70.83,,30.77
+LODA,Classical detectors,22.26,99.71,44.1,22.26,96.9,26.34,81.48,54.35,54.86,,26.34
+LODA x h^2,Classical detectors,25.02,99.85,69.61,25.02,97.15,30.77,88.55,68.42,68.82,,30.77
+Autoencoder (recon.),Feature extraction,6.64,99.63,26.9,6.64,96.72,8.12,63.88,11.04,14.63,,8.12
+Autoencoder (recon.) x h^2,Feature extraction,12.19,99.74,48.24,12.19,96.93,15.24,81.75,23.74,22.72,,15.24
+AE-latent CA kNN-50 hybrid,Feature extraction,23.56,99.74,48.48,23.56,96.94,28.12,79.47,48.56,48.39,,28.12
+AE-latent CA kNN-50 hybrid x h^2,Feature extraction,24.67,99.82,63.87,24.67,97.09,30.1,88.63,61.32,61.54,,30.1
+Graph-emb CA kNN-50 hybrid,Feature extraction,24.74,99.82,65.07,24.74,97.1,30.24,75.44,50.97,46.25,,30.24
+Graph-emb CA kNN-50 hybrid x h^2,Feature extraction,25.02,99.85,69.61,25.02,97.15,30.77,87.89,63.97,64.05,,30.77
